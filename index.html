@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>کارت پستال دیجیتال</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app">
+        <h1>🎴 کارت پستال دیجیتال</h1>
+        <p class="subtitle">کارت پستال خودت رو طراحی کن و به اشتراک بذار</p>
+
+        <!-- بخش طراحی -->
+        <div class="design-area">
+            
+            <!-- پیش‌نمایش کارت -->
+            <div class="card-preview" id="cardPreview">
+                <div class="card-content">
+                    <div class="card-image" id="cardImage">🖼️</div>
+                    <h2 class="card-title" id="cardTitle">تبریک!</h2>
+                    <p class="card-message" id="cardMessage">متن پیام خود را بنویسید...</p>
+                    <div class="card-footer-text" id="cardFooter">با عشق ❤️</div>
+                </div>
+            </div>
+
+            <!-- تنظیمات -->
+            <div class="settings">
+                <div class="setting-group">
+                    <label>🎨 قالب کارت</label>
+                    <div class="template-list" id="templateList">
+                        <div class="template active" data-template="birthday" onclick="changeTemplate('birthday')">🎂 تولد</div>
+                        <div class="template" data-template="love" onclick="changeTemplate('love')">💕 عاشقانه</div>
+                        <div class="template" data-template="nature" onclick="changeTemplate('nature')">🌸 طبیعت</div>
+                        <div class="template" data-template="simple" onclick="changeTemplate('simple')">✨ ساده</div>
+                    </div>
+                </div>
+
+                <div class="setting-group">
+                    <label>📸 آپلود عکس</label>
+                    <input type="file" id="imageUpload" accept="image/*" onchange="loadImage(event)">
+                    <button onclick="document.getElementById('imageUpload').click()">📁 انتخاب عکس</button>
+                </div>
+
+                <div class="setting-group">
+                    <label>✏️ عنوان</label>
+                    <input type="text" id="titleInput" placeholder="عنوان کارت..." oninput="updateCard()" value="تبریک!">
+                </div>
+
+                <div class="setting-group">
+                    <label>💬 پیام</label>
+                    <textarea id="messageInput" placeholder="پیام خود را بنویسید..." oninput="updateCard()">متن پیام خود را بنویسید...</textarea>
+                </div>
+
+                <div class="setting-group">
+                    <label>👣 امضا</label>
+                    <input type="text" id="footerInput" placeholder="نام شما..." oninput="updateCard()" value="با عشق ❤️">
+                </div>
+
+                <div class="setting-group">
+                    <label>🎨 رنگ پس‌زمینه</label>
+                    <input type="color" id="bgColor" value="#ff6b6b" oninput="updateCard()">
+                </div>
+
+                <div class="setting-group">
+                    <label>✒️ رنگ متن</label>
+                    <input type="color" id="textColor" value="#ffffff" oninput="updateCard()">
+                </div>
+            </div>
+        </div>
+
+        <!-- دکمه‌ها -->
+        <div class="actions">
+            <button class="btn btn-download" onclick="downloadCard()">💾 دانلود کارت</button>
+            <button class="btn btn-share" onclick="shareCard()">🔗 اشتراک‌گذاری</button>
+            <button class="btn btn-reset" onclick="resetCard()">🔄 بازنشانی</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
